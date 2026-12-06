@@ -158,7 +158,9 @@ namespace MapsetVerifier.Checks.AllModes.Timing
             foreach (var issue in CreateGapIssues(beatmap, rareGaps.CountMinor, "Minor Gap Count"))
                 yield return issue;
 
-            foreach (var issue in CreateGapIssues(beatmap, rareGaps.PercentMinor, "Minor Gap Percent"))
+            foreach (
+                var issue in CreateGapIssues(beatmap, rareGaps.PercentMinor, "Minor Gap Percent")
+            )
                 yield return issue;
         }
 
@@ -186,7 +188,14 @@ namespace MapsetVerifier.Checks.AllModes.Timing
 
                 // Passive (tail-to-onset) gap for sliders and hold notes.
                 if (prev is Slider || prev is JuiceStream || prev is HoldNote)
-                    RecordGap(beatmap, prev.GetEndTime(), next.time, isPassive: true, gapCounts, entries);
+                    RecordGap(
+                        beatmap,
+                        prev.GetEndTime(),
+                        next.time,
+                        isPassive: true,
+                        gapCounts,
+                        entries
+                    );
             }
 
             if (gapCounts.Count == 0)
@@ -265,7 +274,10 @@ namespace MapsetVerifier.Checks.AllModes.Timing
             if (gapMs >= line1.msPerBeat - SnapToleranceMs)
                 return;
 
-            if (beatmap.GetUnsnapIssue(startTime) != null || beatmap.GetUnsnapIssue(endTime) != null)
+            if (
+                beatmap.GetUnsnapIssue(startTime) != null
+                || beatmap.GetUnsnapIssue(endTime) != null
+            )
                 return;
 
             if (beatmap.GetLowestDivisor(startTime) == 0 || beatmap.GetLowestDivisor(endTime) == 0)
@@ -332,9 +344,7 @@ namespace MapsetVerifier.Checks.AllModes.Timing
 
             foreach (var key in entries.Select(e => e.Key).Distinct())
             {
-                var stamps = entries
-                    .Where(e => e.Key == key)
-                    .Select(e => e.Timestamp);
+                var stamps = entries.Where(e => e.Key == key).Select(e => e.Timestamp);
 
                 yield return new Issue(
                     GetTemplate(templateKey),

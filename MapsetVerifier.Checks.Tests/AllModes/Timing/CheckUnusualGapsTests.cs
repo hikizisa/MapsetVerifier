@@ -6,13 +6,20 @@ namespace MapsetVerifier.Checks.Tests.AllModes.Timing;
 
 public class CheckUnusualGapsTests
 {
-    private static List<Issue> Run(IEnumerable<double> circleTimes, double msPerBeat = 400.0, string extraTimingPoints = "")
+    private static List<Issue> Run(
+        IEnumerable<double> circleTimes,
+        double msPerBeat = 400.0,
+        string extraTimingPoints = ""
+    )
     {
         var hitObjects = circleTimes.Select(t => TestHitObjects.Circle((int)Math.Round(t)));
 
         var builder = new OsuBuilder()
             .Version("Test")
-            .TimingPoints(TestTimingPoints.Uninherited(0, msPerBeat) + (string.IsNullOrEmpty(extraTimingPoints) ? "" : "\n" + extraTimingPoints))
+            .TimingPoints(
+                TestTimingPoints.Uninherited(0, msPerBeat)
+                    + (string.IsNullOrEmpty(extraTimingPoints) ? "" : "\n" + extraTimingPoints)
+            )
             .HitObjects(hitObjects);
 
         using var context = CheckTestContext.CreateFromOsu(builder);
@@ -30,7 +37,7 @@ public class CheckUnusualGapsTests
             times.Add(t);
             t += 100; // 1/4
             times.Add(t);
-            t += 50;  // 1/8
+            t += 50; // 1/8
         }
 
         times.Add(t);
@@ -110,7 +117,11 @@ public class CheckUnusualGapsTests
     public void GapAcrossBpmChange_IsIgnored()
     {
         var times = new List<double> { 0, 100, 200, 300, 400, 550 };
-        var issues = Run(times, msPerBeat: 400.0, extraTimingPoints: TestTimingPoints.Uninherited(500, 500));
+        var issues = Run(
+            times,
+            msPerBeat: 400.0,
+            extraTimingPoints: TestTimingPoints.Uninherited(500, 500)
+        );
         Assert.Empty(issues);
     }
 
